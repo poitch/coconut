@@ -1,0 +1,352 @@
+/* Coconut's landing page. The page is laid out as a Coconut board: the app's
+   canvas colour and ink, its serif for content and the system face for chrome. */
+
+@font-face {
+  font-family: "Newsreader";
+  src: url("fonts/newsreader-latin.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Newsreader";
+  src: url("fonts/newsreader-italic-latin.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+  /* The app's tokens (apps/desktop/src/styles.css), in sRGB with P3 below. */
+  --canvas: #f9f7f2;
+  --ink: #1c1b19;
+  --ink-quiet: rgb(28 27 25 / 0.56);
+  --hairline: rgb(28 27 25 / 0.09);
+  /* Opaque, as the app's menus: WebKit shows sharp text through a blurred backdrop. */
+  --chrome: #fefdfa;
+  --accent: #1f73fa;
+  --shadow: 0 1px 2px rgb(28 27 25 / 0.06), 0 18px 48px -22px rgb(28 27 25 / 0.28);
+  /* New York where the system has it (Safari on a Mac), Newsreader elsewhere. */
+  --serif: ui-serif, "Newsreader", Georgia, serif;
+  --sans: system-ui, -apple-system, "Helvetica Neue", sans-serif;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --measure: 34rem;
+  --gutter: clamp(20px, 6vw, 96px);
+}
+
+@supports (color: color(display-p3 1 1 1)) {
+  :root {
+    --canvas: color(display-p3 0.976 0.969 0.949);
+    --ink: color(display-p3 0.11 0.105 0.098);
+    --accent: color(display-p3 0.12 0.45 0.98);
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --canvas: #131211;
+    --ink: #edebe6;
+    --ink-quiet: rgb(237 235 230 / 0.55);
+    --hairline: rgb(237 235 230 / 0.1);
+    --chrome: #262523;
+    --accent: #5c9bff;
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 18px 48px -22px rgb(0 0 0 / 0.7);
+  }
+
+  @supports (color: color(display-p3 1 1 1)) {
+    :root {
+      --canvas: color(display-p3 0.075 0.072 0.068);
+      --ink: color(display-p3 0.93 0.92 0.9);
+      --accent: color(display-p3 0.35 0.6 1);
+    }
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--canvas);
+  color: var(--ink);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 19px;
+  line-height: 1.55;
+  font-optical-sizing: auto;
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  hanging-punctuation: first;
+}
+
+h1,
+h2,
+p,
+figure {
+  margin: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* The tile labels and captions, as the app labels a board's tiles. */
+.label,
+figcaption {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--ink-quiet);
+}
+
+/* The zoom: a tall section whose sticky viewport turns scrolling into zoom. */
+
+.zoom {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+}
+
+.viewport {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--canvas);
+}
+
+.world {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 80px);
+  padding: 96px var(--gutter) 72px;
+  transform-origin: 0 0;
+}
+
+.intro {
+  align-self: start;
+  padding-top: clamp(8px, 6vh, 72px);
+}
+
+h1 {
+  font-size: clamp(68px, 10.5vw, 168px);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+}
+
+.intro p {
+  max-width: 22em;
+  margin-top: clamp(20px, 3.5vh, 40px);
+  font-size: clamp(21px, 1.75vw, 25px);
+  line-height: 1.42;
+}
+
+.tile-wrap {
+  align-self: end;
+  margin-bottom: clamp(0px, 4vh, 48px);
+}
+
+.tile-wrap .label {
+  margin-bottom: 8px;
+}
+
+.tile {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--tile-radius, 14px);
+  box-shadow: var(--shadow);
+  background: #f6ebdd;
+}
+
+@media (prefers-color-scheme: dark) {
+  .tile {
+    background: #211d17;
+  }
+}
+
+.hint {
+  margin-top: 18px;
+  font-family: var(--sans);
+  font-size: 14px;
+  color: var(--ink-quiet);
+  text-align: center;
+}
+
+.frames {
+  position: absolute;
+  visibility: hidden;
+}
+
+.frames.contain {
+  -webkit-mask-image: linear-gradient(transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(transparent, #000 7%, #000 93%, transparent);
+}
+
+.frames img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  visibility: hidden;
+}
+
+/* The app's breadcrumbs: where the camera is, and a way back up. */
+.crumbs {
+  position: absolute;
+  top: 14px;
+  left: var(--gutter);
+  display: flex;
+  align-items: center;
+  max-width: calc(100% - 2 * var(--gutter));
+  padding: 4px;
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  background: var(--chrome);
+  border: 1px solid var(--hairline);
+  border-radius: 11px;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.04);
+}
+
+.crumbs button {
+  padding: 7px 9px;
+  font: inherit;
+  color: var(--ink-quiet);
+  background: none;
+  border: 0;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.crumbs button:hover {
+  color: var(--ink);
+  background: var(--hairline);
+}
+
+.crumbs button[aria-current="location"] {
+  color: var(--ink);
+}
+
+.crumbs span {
+  padding: 0 1px;
+  color: var(--ink-quiet);
+  opacity: 0.7;
+}
+
+/* The rest of the page: what's on the boards. */
+
+.page {
+  max-width: calc(1280px + 2 * var(--gutter));
+  margin: 0 auto;
+  padding-inline: var(--gutter);
+}
+
+.feature {
+  padding-top: clamp(96px, 13vw, 176px);
+}
+
+.copy {
+  max-width: var(--measure);
+}
+
+h2 {
+  font-size: clamp(28px, 2.6vw, 36px);
+  font-weight: 600;
+  line-height: 1.14;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+
+.copy p {
+  margin-top: 14px;
+  text-wrap: pretty;
+}
+
+.shot {
+  margin-top: clamp(28px, 3.5vw, 44px);
+}
+
+.shot figcaption {
+  margin-bottom: 8px;
+}
+
+.shot img {
+  width: 100%;
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px var(--hairline), var(--shadow);
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-top: clamp(96px, 12vw, 160px);
+  padding-bottom: 64px;
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--ink-quiet);
+}
+
+.footer img {
+  flex: none;
+  width: 40px;
+  height: 40px;
+}
+
+@media (max-width: 819px) {
+  .world {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    gap: 40px;
+    padding-top: 84px;
+  }
+
+  .intro {
+    padding-top: 0;
+  }
+
+  .tile-wrap {
+    margin-bottom: 0;
+  }
+
+  body {
+    font-size: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hint {
+    display: none;
+  }
+}

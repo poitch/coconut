@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coconut: one canvas for everything you care about</title>
+  <meta name="description" content="Coconut is a Mac app for your goals, projects, notes, files and to-dos, on one canvas of boards inside boards that you zoom into.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f9f7f2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#131211" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="Coconut">
+  <meta property="og:description" content="One canvas for everything you care about. Boards hold other boards, as deep as you like.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://poitch.github.io/coconut/">
+  <meta property="og:image" content="https://poitch.github.io/coconut/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="img/icon-64.png" sizes="64x64" type="image/png">
+  <link rel="apple-touch-icon" href="img/icon-512.png">
+  <link rel="preload" href="fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="zoom.js" defer></script>
+</head>
+<body>
+  <main>
+    <section class="zoom" id="zoom" aria-label="Coconut">
+      <div class="viewport" id="viewport">
+        <div class="world" id="world">
+          <div class="intro">
+            <h1>Coconut</h1>
+            <p>One canvas for everything you care about: goals, projects, notes, files and to-dos. Boards hold other boards, as deep as you like. To open one, zoom into it.</p>
+          </div>
+          <div class="tile-wrap">
+            <p class="label">2027</p>
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcset="img/zoom/z00-dark-1440.webp 1440w, img/zoom/z00-dark-2880.webp 2880w" sizes="(min-width: 820px) 56vw, 92vw">
+              <img class="tile" id="tile" src="img/zoom/z00-light-1440.webp" srcset="img/zoom/z00-light-1440.webp 1440w, img/zoom/z00-light-2880.webp 2880w" sizes="(min-width: 820px) 56vw, 92vw" width="1440" height="900" alt="A board called 2027 in Coconut, holding three more boards: Business, Travel and Health.">
+            </picture>
+            <p class="hint" id="hint">Scroll to zoom in</p>
+          </div>
+        </div>
+        <div class="frames" id="frames" aria-hidden="true"></div>
+        <nav class="crumbs" id="crumbs" aria-label="Where you are in the zoom"></nav>
+      </div>
+    </section>
+
+    <div class="page">
+      <section class="feature">
+        <div class="copy">
+          <h2>Find anything, then fly to it</h2>
+          <p>Search takes the place of folders. ⌘K looks through every board, note, comment and file: the pages of a PDF, the words in a scanned receipt, even what’s in your photos. Pick a result and the camera flies there, through the boards that hold it.</p>
+        </div>
+        <figure class="shot">
+          <figcaption>Searching for “Kyoto”</figcaption>
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="img/features/search-dark.webp">
+            <img src="img/features/search-light.webp" width="2400" height="1500" loading="lazy" decoding="async" alt="The search window over a board, listing a board, a note and a PDF that mention Kyoto, each with the boards it lives in.">
+          </picture>
+        </figure>
+      </section>
+
+      <section class="feature">
+        <div class="copy">
+          <h2>Notes are real documents</h2>
+          <p>Headings, lists, checklists, tables, code, quotes and footnotes, with links and mentions that take you to another board. Write in place on the canvas, then press D to read at a comfortable size with everything else dimmed.</p>
+        </div>
+        <figure class="shot">
+          <figcaption>Writing on Kyoto, with the format bar</figcaption>
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="img/features/writing-dark.webp">
+            <img src="img/features/writing-light.webp" width="2400" height="1500" loading="lazy" decoding="async" alt="A note being edited in place on the canvas: a heading, a paragraph, a checklist and a quote, with a bar of text styles above it.">
+          </picture>
+        </figure>
+      </section>
+
+      <section class="feature">
+        <div class="copy">
+          <h2>Drop in any file</h2>
+          <p>Pictures stay sharp and true to colour at every zoom. PDFs show their pages, and you turn them on the canvas. Video and sound play where they sit. Anything else gets a preview and opens in its own app. Link a file instead of copying it, and Coconut follows it when it changes or moves.</p>
+        </div>
+        <figure class="shot">
+          <figcaption>Kyoto, with a PDF on its second page</figcaption>
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="img/features/files-dark.webp">
+            <img src="img/features/files-light.webp" width="2400" height="1500" loading="lazy" decoding="async" alt="A board with a PDF showing its second page, page arrows above it, next to a sound with its waveform.">
+          </picture>
+        </figure>
+      </section>
+
+      <section class="feature">
+        <div class="copy">
+          <h2>To-dos when you need a list, tasks when you need a plan</h2>
+          <p>Type a to-do list straight onto the canvas. When something grows, give it a due date, an owner and a status, and its progress shows on every board above it. Today, Upcoming and People gather tasks from every board, each a click away from where it lives.</p>
+        </div>
+        <figure class="shot">
+          <figcaption>The Tasks panel, on Upcoming</figcaption>
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="img/features/tasks-dark.webp">
+            <img src="img/features/tasks-light.webp" width="2400" height="1500" loading="lazy" decoding="async" alt="The Tasks panel listing tasks from every board by the day they’re due, each with the board it lives on.">
+          </picture>
+        </figure>
+      </section>
+
+      <section class="feature">
+        <div class="copy">
+          <h2>A board can be a list, a kanban or a timeline</h2>
+          <p>Every board is a canvas first. When a project needs structure, open it as a list of milestones, a kanban, a timeline or a log. They show the same items, so nothing is copied and nothing goes out of date.</p>
+        </div>
+        <figure class="shot">
+          <figcaption>Business, as a list of milestones</figcaption>
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="img/features/modes-dark.webp">
+            <img src="img/features/modes-light.webp" width="2400" height="1500" loading="lazy" decoding="async" alt="A board shown as a list: two milestones, each with its tasks, their status, priority, due date and owner.">
+          </picture>
+        </figure>
+      </section>
+
+      <section class="feature">
+        <div class="copy">
+          <h2>Connect ideas, and talk them through</h2>
+          <p>Draw a line between any two items, even on different boards: this blocks that, this inspired that. Comment on an item, a few words in a note, a page of a PDF or a moment in a video, or scribble something in the margin.</p>
+        </div>
+        <figure class="shot">
+          <figcaption>Travel, with a line from one to-do list to another</figcaption>
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="img/features/connect-dark.webp">
+            <img src="img/features/connect-light.webp" width="2400" height="1500" loading="lazy" decoding="async" alt="A curved line labelled “pack first” from one to-do list to another, with a bar for its kind, label and colour.">
+          </picture>
+        </figure>
+      </section>
+
+      <section class="feature">
+        <div class="copy">
+          <h2>Work with Claude</h2>
+          <p>Connect Claude Desktop or Claude Code, and Claude can search your boards, read your notes and add to them: lay out research on a board, or break a goal into tasks. Every change Claude makes is listed, and you can revert any of them.</p>
+        </div>
+        <figure class="shot">
+          <figcaption>Activity, listing Claude’s changes</figcaption>
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="img/features/claude-dark.webp">
+            <img src="img/features/claude-light.webp" width="2400" height="1500" loading="lazy" decoding="async" alt="The Activity panel’s Changes tab, listing the changes Claude made, each of which can be reverted.">
+          </picture>
+        </figure>
+      </section>
+
+      <section class="feature closing">
+        <div class="copy">
+          <h2>Yours, on your Mac</h2>
+          <p>Coconut needs no account and works offline. Your workspace is kept on your Mac, and your photos and scans are read by Apple’s on-device models, so they stay there too. It only goes online for things you add, like a YouTube video.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="page footer">
+    <img src="img/icon-128.png" width="40" height="40" alt="">
+    <p>Coconut is in development for Macs running macOS 27. It isn’t available to download yet.</p>
+  </footer>
+</body>
+</html>
