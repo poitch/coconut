@@ -27,6 +27,9 @@
   /* Opaque, as the app's menus: WebKit shows sharp text through a blurred backdrop. */
   --chrome: #fefdfa;
   --accent: #1f73fa;
+  /* Behind white text: darker than --accent, for 4.5:1. */
+  --accent-fill: #1765e0;
+  --accent-fill-hover: #1257c4;
   --shadow: 0 1px 2px rgb(28 27 25 / 0.06), 0 18px 48px -22px rgb(28 27 25 / 0.28);
   /* New York where the system has it (Safari on a Mac), Newsreader elsewhere. */
   --serif: ui-serif, "Newsreader", Georgia, serif;
@@ -167,6 +170,42 @@ h1 {
   margin-top: clamp(20px, 3.5vh, 40px);
   font-size: clamp(21px, 1.75vw, 25px);
   line-height: 1.42;
+}
+
+/* The download: the app's primary button, solid accent. */
+.get {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin-top: clamp(24px, 4.5vh, 44px);
+  font-family: var(--sans);
+}
+
+.download {
+  padding: 12px 22px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #fff;
+  text-decoration: none;
+  background: var(--accent-fill);
+  border-radius: 999px;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.14), inset 0 1px 0 rgb(255 255 255 / 0.12);
+}
+
+.download:hover {
+  background: var(--accent-fill-hover);
+}
+
+.get .note {
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--ink-quiet);
+}
+
+.copy .get {
+  margin-top: 28px;
 }
 
 .tile-wrap {

@@ -26,6 +26,16 @@ The screenshots come from the app's visual harness (`tools/visual/shoot.mjs` in 
 
 Frames are encoded with `cwebp -q 80` at 1440 and 2880 px wide.
 
+## Releases
+
+The app's downloads are attached to this repository's releases, because the app's own repository is private. Each release has one file, `Coconut.dmg`, and the page's buttons link to `releases/latest/download/Coconut.dmg`, so a new release needs no change here.
+
+To publish a version, in the app's repository:
+
+1. Raise `version` in `apps/desktop/src-tauri/tauri.conf.json`, commit, and run `scripts/release.sh`. It signs, notarizes and staples the app and its DMG, in `target/release/dist/Coconut.dmg`.
+2. Tag the commit there (`git tag v0.2.0 && git push origin v0.2.0`).
+3. Publish it here: `gh release create v0.2.0 target/release/dist/Coconut.dmg --repo poitch/coconut --title "Coconut 0.2.0" --notes-file <notes>`.
+
 ## Fonts
 
 Safari on a Mac uses the system's New York, as the app does. Other browsers use Newsreader (SIL Open Font License, `fonts/OFL.txt`).
